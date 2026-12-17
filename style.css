@@ -2,99 +2,65 @@
     box-sizing: border-box;
 }
 
-
 :root {
-    --dark: rgb(252, 2, 2);
-    --light: white;
-    --background: black;
-    --accent: rgb(6, 116, 241);
+    --dark: #20022e;
+    /* the header, the footer, buttons */
+    --bright: #34cccc;
+    /* the lighter green */
+    --accent: #22c090;
+    --gold: #f24ea8;
+    --light: #e9f1ec;
+    --line: #c5d1c9;
+    --text: black;
 }
 
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bounce {
+    0% {
+        transform: translate(0);
+    }
+
+    50% {
+        transform: translate(0, -3rem);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
 
 body {
-    font-family: "Lora", Georgia, "Times New Roman", serif;
-    font-size: 1.06rem;
-    line-height: 1.6;
-    color: var(--light);
-    background-color: var(--background);
     margin: 0 auto;
-    max-width: 45rem;
+    padding: 0 1.5rem 3rem;
+    max-width: 52rem;
+    color: var(--text);
+    background-color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
 }
-
-h1,
-h2,
-h3 {
-    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
-    ;
-}
-
-h1 {
-    font-size: 2.4rem;
-    color: var(--dark);
-    font-weight: 700;
-    letter-spacing: -.01em;
-}
-
-h2 {
-    font-size: 1.4rem;
-    color: var(--dark);
-    border-bottom: 1px solid var(--light);
-    font-weight: 600;
-}
-
-h3 {
-    font-size: 1.5rem;
-    color: var(--dark);
-
-
-}
-
-a:link {
-    color: var(--accent);
-    text-decoration: none;
-
-}
-
-a:visited {
-    color: var(--light);
-}
-
-a:hover {
-    text-decoration: var(--background);
-    color: var(--accent);
-}
-
-a:active {
-    color: var(--background);
-}
-
-.iframe {
-    max-width: 100%;
-    background-color: var(--background);
-}
-
-.content {
-    max-width: 22rem;
-}
-
-.intro {
-    width: 100%;
-    height: auto;
-    color: var(--light);
-    border: 1px solid var(--dark);
-}
-
-.skiplink {
-    position: absolute;
-    left: -9999px;
-}
-
-.skiplink:focus {
-    left: 1rem;
-    top: 1rem;
-
-}
-
 
 #table {
     border-collapse: collapse;
@@ -104,64 +70,296 @@ a:active {
 th,
 td {
     text-align: left;
-    border: 1px solid var(--dark);
+    border: 1px solid var(--accent);
 }
 
 tbody tr:hover {
-    background-color: var(--dark);
-}
-
-caption {
-    caption-side: top;
-    padding: .5rem 0;
+    background-color: var(--accent);
 }
 
 
-blockquote {
-    background-color: var(--dark);
-    margin: 1.5rem 0;
-    padding: 1rem 1.5rem;
-    border-left: 6px solid var(--dark);
-    font-style: italic;
-    font-size: 1.15rem;
+h1,
+h2 {
+    color: var(--dark);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.4rem;
+    color: var(--dark);
+    border-bottom: 1px solid var(--accent);
+    font-weight: 600;
+}
+
+h3 {
+    color: var(--accent);
 }
 
 header {
-    padding: 1.5rem 2rem;
-    background-color: var(--background);
+    padding: 2rem 1.5rem;
+    color: #ffffff;
+    background-image: linear-gradient(to right, var(--dark), var(--bright));
+
+    p {
+        margin: 0;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+}
+
+a:link {
+    color: var(--accent);
+    text-decoration: none;
 
 }
 
-
-main {
-    padding: 1.5rem 2rem;
-    background-color: var(--background);
+a:visited {
+    color: var(--accent);
 }
 
-a:focus button:focus input:focus select:focus textarea:focus {
-    outline: 3px solid var(--dark);
-    outline: offset 2px;
-    ;
+a:hover {
+    text-decoration: var(--background);
+    color: purple;
 }
 
-.img {
-    border: 4px solid red;
-    max-width: 100%;
-    height: auto;
-}
-
-footer {
-    padding: 1rem 2rem;
-    margin-top: 1.5rem;
-    background-color: var(--light);
+a:active {
     color: var(--background);
+}
+
+/* a slot is the dashed outline; the box inside it is the part you transform */
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+
+    .one {
+        transform: translate(2rem, 1rem);
+    }
+
+    .two {
+        transform: rotate(1.25);
+    }
+
+    .three {
+        transform: scale(1.25);
+    }
+
+    .four {
+        transform: rotate(-10deg) scale(.8);
+    }
+}
+
+.slot {
+    height: 7rem;
+    border: 2px dashed var(--line);
+}
+
+.box {
+    height: 100%;
+    padding: .5rem;
+    color: #ffffff;
+    background-color: var(--dark);
+    font-weight: 600;
+}
+
+.button {
+    display: inline-block;
+    padding: .6rem 1.25rem;
+    color: #ffffff;
+    background-color: var(--dark);
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform .3s;
+
+    &:hover {
+        transform: scale(1.15);
+    }
+}
+
+/* three squares in a row, with room above them to move in */
+.stage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 4rem 1rem 2rem;
+    background-color: var(--light);
+    border: 1px solid var(--line);
+}
+
+.shape {
+    margin: 0 auto;
+    width: 4rem;
+    height: 4rem;
+}
+
+.spinner {
+    background-image: linear-gradient(to right, var(--dark), var(--bright));
+    animation: spin 2s linear infinite;
+}
+
+.bouncer {
+    background-color: var(--accent);
+    animation: bounce 1s infinite;
+}
+
+.pulser {
+    background-color: var(--gold);
+    animation: pulse 1s infinite;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.tile {
+    margin: 0;
+    background-color: var(--light);
+    border: 1px solid var(--line);
+    transition: transform .3s;
+
+    &:hover {
+        transform: translate(-.5rem);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    figcaption {
+        padding: .35rem .75rem;
+        font-size: .9rem;
+    }
+}
+
+.tiles {
+    margin: 0;
+    background-color: var(--light);
+    border: 1px solid var(--line);
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    figcaption {
+        padding: .3rem .7rem;
+        font-size: .9rem;
+    }
+    .wide {
+        grid-column: 1/3;
+    }
+}
+
+
+nav {
+    background-color: var(--light);
+    background-image: linear-gradient(to right, var(--dark), var(--bright));
+
+    ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        display: inline-block;
+        position: relative;
+    }
+
+
+    a {
+        display: block;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        font-weight: 600;
+
+        &:link,
+        &:visited {
+            color: var(--accent);
+        }
+
+        &:hover {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+    }
+
+    .current>a {
+        background-color: var(--gold);
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        margin: 0;
+        padding: .25rem 0;
+        min-width: 14rem;
+        top: 100%;
+        left: 0;
+        background-color: var(--dark);
+
+        li {
+            display: block;
+        }
+
+        a {
+            font-weight: 400;
+            padding: .5rem 1rem;
+        }
+
+    }
+
+    .has-menu:hover .menu,
+    .has-menu:focus-within .menu {
+        display: block;
+
+    }
+
+    .has-menu>a::after {
+        content: "\25BE";
+        font-size: .8em;
+
+    }
+}
+
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card {
+    flex: 1 1 12rem;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: var(--light);
+    border: 1px solid var(--line);
+
+    a {
+        margin-top: auto;
+    }
+
+    h3 {
+        margin: 0;
+    }
+
+
 }
 
 nav {
 
     position: sticky;
     top: 0;
-    background-color: var(--background);
+    
 
     ul {
         margin: 1;
@@ -171,15 +369,22 @@ nav {
     li {
         padding: .25rem 0;
     }
-
-    a {
-        font-family: "Lora", Georgia, "Times New Roman", serif;
-    }
 }
 
 
 
-header {
-    padding: 1.5rem 2rem;
-    background-color: var(--background)
+footer {
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    font-size: .9rem;
+    color: #ffffff;
+    background-color: var(--dark);
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        color: #ffffff;
+    }
 }
